@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khanish Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: white;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: white;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 20px;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 20px;
+      color: #444;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background: #0077cc;
+      color: white;
+      padding: 8px 14px;
+      font-size: 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: white;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      color: #0077cc;
+      padding: 10px 14px;
+      text-decoration: none;
+      display: block;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 120px 20px 60px;
+    }
+
+    .hero img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .hero h1 {
+      font-size: 2em;
+      margin: 0;
+      color: #111;
+      animation: fadeIn 2s ease;
+    }
+
+    .typewriter {
+      display: inline-block;
+      overflow: hidden;
+      border-right: .15em solid #0077cc;
+      white-space: nowrap;
+      letter-spacing: .05em;
+      animation: typing 2.5s steps(25, end), blink-caret .75s step-end infinite;
+      font-size: 1.3em;
+      margin-top: 10px;
+      color: #0077cc;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: #0077cc; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero p {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #0077cc;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #005fa3;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #skills h2, #projects h2, #certifications h2, #activities h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .skills-box {
+      max-width: 600px;
+      margin: 0 auto;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .skills-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .skills-box li {
+      font-size: 1rem;
+      color: #666;
+      margin: 10px 0;
+    }
+
+    .project-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      width: 250px;
+      text-align: left;
+      background: white;
+      box-shadow: 0 0 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-card a {
+      text-decoration: none;
+      color: #0077cc;
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background: #f8f8f8;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    footer a {
+      color: #0077cc;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 100px 20px 40px;
+      }
+
+      .hero h1, .typewriter {
+        font-size: 1.5em;
+      }
+
+      .skills-box, .project-card {
+        width: 90%;
+      }
+
+      .dropbtn {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Khanish Kiran K</h1>
+    <div class="dropdown">
+      <button class="dropbtn">☰ Menu</button>
+      <div class="dropdown-content">
+        <a href="#hero">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#activities">Activities</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <img src="https://thumbs.dreamstime.com/b/smiling-man-glasses-beard-wearing-white-shirt-arms-crossed-friendly-expression-cartoon-style-isolated-smiling-man-362608434.jpg" alt="Profile" />
+    <h1>Hi, hello.</h1>
+    <div class="typewriter">I'm Khanish Kiran K</div>
+    <p>Final year BE CSE student<br> • Data Analysis • UI/UX • Web Dev</p>
+    <a href="#" class="btn">Download Resume</a> <br>
+    <br>
+    <p style="max-width: 700px; margin: 20px auto 0; color: #444;">
+      Final year BE Computer Science student with foundational knowledge in Python and strong analytical skills. Passionate about data analytics and data science with hands-on experience in problem-solving methodologies. Strong team collaborator eager to leverage data-driven insights for innovative projects. Seeking opportunities in data analytics to apply technical skills and contribute to meaningful business solutions.
+    </p>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-box">
+      <ul>
+        <li><strong>Data Analysis:</strong> Excel, SQL, PowerBI, Tableau</li>
+        <li><strong>UI/UX:</strong> Figma</li>
+        <li><strong>Web Development:</strong> HTML, CSS, JavaScript</li>
+        <li><strong>Programming:</strong> Foundational knowledge in Python</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <strong>RuralFix-A village problem reporting system</strong>
+        <p>A platform to file a complaints on web based application and that will be solved by government officials.</p>
+        <a href="https://github.com/mrkhanish22/rural-fix---village-problem-reporting-system">Visit Project</a>
+      </div>
+      <div class="project-card">
+        <strong>Acadmate</strong>
+        <p> Collaborated in a team of 4 to build AcadMate, a college academic resource platform enabling students to access semester-wise question papers and study notes. Implemented subject-based categorization and this is used by 1000+ college students</p>
+        <a href="https://github.com/mrkhanish22/Acadmate">Visit Project</a>
+      </div> 
+      <div class="project-card">
+        <strong>Dash Speakerz</strong>
+        <p> Independently developed Dash Speaker, an e-commerce website for speakers and headphones for an imaginary company. Designed comprehensive UI/UX in Figma and implemented full-stack functionality using. Created product catalog, shopping cart, and user authentication features</p>
+        <a href="https://github.com/mrkhanish22/Dashspeakerz">Visit Project</a>
+      </div>
+      <div class="project-card">
+        <strong>Bookingssit</strong>
+        <p>Book auditoriums, cricket fields & more with UPI support for college..</p>
+        <a href="https://github.com/mrkhanish22/bookingssit">Visit Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <div class="skills-box">
+      <ul>
+        <li><a href="#" target="_blank">Android Development – Offline(Mevi Technologies) </a></li>
+        <li><a href="#" target="_blank">Soft Skills – NPTEL</a></li>
+        <li><a href="#" target="_blank">SQL for Beginners – Offline</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="activities">
+    <h2>Extracurricular Activities</h2>
+    <div class="skills-box">
+<p> Held leadership roles in student committees and managed college events.<br>State-level netball player with strong discipline and teamwork skills.</p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>© 2025 Khanish Kiran K. All rights reserved.</p>
+    <p>Get in touch: <a href="mailto:khanish@email.com">khanishk22@gmail.com</a> |
+    <a href="http://linkedin.com/in/khanish-kiran-k-06b3bb318">LinkedIn Profile</a></p>
+  </footer>
+
+</body>
+</html>
